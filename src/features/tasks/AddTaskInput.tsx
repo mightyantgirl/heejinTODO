@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useCreateTask } from './useTaskMutations'
 
-export function AddTaskInput() {
+export function AddTaskInput({ className = 'border-t border-line p-3' }: { className?: string }) {
   const [text, setText] = useState('')
   const create = useCreateTask()
 
@@ -14,7 +14,7 @@ export function AddTaskInput() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="border-t border-line p-3">
+    <form onSubmit={onSubmit} className={className}>
       <div className="flex gap-2">
         <input
           value={text}

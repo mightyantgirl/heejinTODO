@@ -37,5 +37,5 @@ export type NewTask = Pick<Task, 'title'> &
 
 /** 수정할 때 보내는 값 */
 export type TaskPatch = Partial<
-  Pick<Task, 'title' | 'status' | 'priority' | 'type_id' | 'start_date' | 'due_date' | 'memo'>
+  Pick<Task, 'title' | 'status' | 'priority' | 'type_id' | 'start_date' | 'due_date' | 'memo' | 'sort_order'>
 >
