@@ -71,3 +71,25 @@ export function formatKstDateTime(iso: string): string {
     hour12: false,
   }).format(new Date(iso))
 }
+
+/** 'YYYY-MM'에 달 수를 더해요 */
+export function addMonths(month: string, n: number): string {
+  const [y, m] = month.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7)
+}
+
+/** 달력 칸: 1일 앞의 빈칸(null) 다음에 그 달의 날짜들 */
+export function monthCells(month: string): (DateKey | null)[] {
+  const [y, m] = month.split('-').map(Number)
+  const blanks = new Date(Date.UTC(y, m - 1, 1)).getUTCDay()
+  const days = new Date(Date.UTC(y, m, 0)).getUTCDate()
+  return [
+    ...Array<null>(blanks).fill(null),
+    ...Array.from({ length: days }, (_, i) => `${month}-${String(i + 1).padStart(2, '0')}`),
+  ]
+}
+
+/** 서울 기준 그날 0시의 시각(ISO). DB의 timestamptz를 거를 때 써요. */
+export function kstStartIso(key: DateKey): string {
+  return new Date(`${key}T00:00:00+09:00`).toISOString()
+}

@@ -30,3 +30,19 @@ body {
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
+
+/* 데스크톱(Tauri) 창은 투명해서, 둥근 위젯 바깥이 비쳐 보이게 해요 */
+html[data-platform='desktop'],
+html[data-platform='desktop'] body {
+  background: transparent;
+  overflow: hidden;
+}
+
+/* 데스크톱에서는 위젯이 창을 꽉 채워야 보이는 모서리를 잡고 크기를 바꿀 수 있어요 */
+html[data-platform='desktop'] .widget-frame {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+  box-shadow: none;
+}

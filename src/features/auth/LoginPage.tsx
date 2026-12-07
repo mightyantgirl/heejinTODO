@@ -41,8 +41,8 @@ export function LoginPage() {
     'h-11 w-full rounded-input border border-line bg-surface px-3 text-[14px] outline-none focus:border-accent'
 
   return (
-    <main className="mx-auto mt-16 w-[360px] rounded-card border border-line p-6">
-      <h1 className="text-lg font-bold text-accent">내 업무</h1>
+    <main className="mx-auto mt-16 w-[360px] rounded-card border border-line bg-surface p-6">
+      <h1 className="text-lg font-bold text-accent">Todo Widget</h1>
       <p className="mt-1 text-sub">
         {mode === 'login' ? '로그인하고 업무를 이어서 봐요.' : '이메일로 새 계정을 만들어요.'}
       </p>

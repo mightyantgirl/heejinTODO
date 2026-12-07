@@ -15,14 +15,15 @@ type Props = {
 
 export function TaskRow({ task, type, today, onComplete, onOpen }: Props) {
   const saving = task.id.startsWith('temp-') // 아직 서버에 저장 중
-  const overdue = task.due_date ? isOverdue(task.due_date, today) : false
+  const done = task.status === 'done'
+  const overdue = !done && task.due_date ? isOverdue(task.due_date, today) : false
   const waiting = task.status === 'confirming' ? waitingDays(task.status_changed_at, today) : null
 
   return (
     <li className="flex min-h-10 items-center gap-2.5 px-4 py-1">
       <Checkbox
-        checked={task.status === 'done'}
-        label={`${task.title} 완료하기`}
+        checked={done}
+        label={done ? `${task.title} 할 일로 되돌리기` : `${task.title} 완료하기`}
         disabled={saving}
         onChange={() => onComplete(task.id)}
       />
@@ -30,7 +31,7 @@ export function TaskRow({ task, type, today, onComplete, onOpen }: Props) {
         type="button"
         disabled={saving}
         onClick={() => onOpen(task.id)}
-        className="min-w-0 flex-1 truncate text-left text-[14px]"
+        className={`min-w-0 flex-1 truncate text-left text-[14px] ${done ? 'text-sub line-through' : ''}`}
       >
         {task.title}
       </button>

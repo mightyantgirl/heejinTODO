@@ -1,3 +1,4 @@
+import { TitleBar } from '../../../components/TitleBar'
 import {
   closestCorners,
   DndContext,
@@ -73,8 +74,11 @@ export function BoardView({ onBack, onOpenSettings }: Props) {
   const toggleDone = (t: Task) => update.mutate({ id: t.id, patch: { status: t.status === 'done' ? 'todo' : 'done' } })
 
   return (
-    <div className="mx-auto flex h-screen w-[1280px] max-w-full flex-col gap-4 p-6">
-      <header className="flex items-center justify-between">
+    <div className="widget-frame mx-auto flex h-screen w-[1280px] max-w-full flex-col gap-4 rounded-[20px] bg-surface p-6">
+      <div className="-m-6 mb-0">
+        <TitleBar />
+      </div>
+      <header data-tauri-drag-region className="flex items-center justify-between">
         <div className="flex items-center gap-4">
           <h1 className="text-[20px] font-bold text-accent">업무 보드</h1>
           <button type="button" onClick={onBack} className="text-[13px] text-sub underline">

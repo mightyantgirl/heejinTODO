@@ -1,3 +1,4 @@
+import { TitleBar } from '../../components/TitleBar'
 import type { ReactNode } from 'react'
 import { useAuth } from '../../app/auth-context'
 import { ChipGroup } from '../../components/ChipGroup'
@@ -7,7 +8,7 @@ import { TaskTypeManager } from './TaskTypeManager'
 import { useUpdateSettings, useUserSettings } from './useUserSettings'
 
 const FRAME =
-  'mx-auto my-8 flex h-[640px] max-h-[calc(100vh-4rem)] w-[360px] flex-col overflow-hidden rounded-[20px] border border-line bg-surface shadow-[0_8px_32px_rgba(25,31,40,0.12)]'
+  'widget-frame mx-auto my-8 flex h-[640px] max-h-[calc(100vh-4rem)] w-[360px] flex-col overflow-hidden rounded-[20px] border border-line bg-surface shadow-[0_8px_32px_rgba(25,31,40,0.12)]'
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -25,8 +26,9 @@ export function SettingsPage({ onBack }: { onBack: () => void }) {
 
   return (
     <main className={FRAME}>
-      <header className="flex items-center justify-between px-4 pb-2 pt-4">
-        <h1 className="text-[17px] font-bold">설정</h1>
+      <TitleBar />
+      <header data-tauri-drag-region className="flex items-center justify-between px-4 pb-2 pt-4">
+        <h1 data-tauri-drag-region className="text-[17px] font-bold">설정</h1>
         <button type="button" onClick={onBack} className="text-[13px] text-sub underline">
           돌아가기
         </button>
