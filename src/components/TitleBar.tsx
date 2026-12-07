@@ -1,4 +1,5 @@
 import { useContext } from 'react'
+import { OpacitySlider } from './OpacitySlider'
 import { closeWindow, isDesktop, toggleMaximizeWindow } from '../platform/window'
 import { MinimizeContext } from './minimize-context'
 
@@ -10,7 +11,9 @@ export function TitleBar() {
   if (!isDesktop()) return null
 
   return (
-    <div data-tauri-drag-region className="flex shrink-0 justify-end">
+    <div data-tauri-drag-region className="flex shrink-0 items-center">
+      <OpacitySlider />
+      <div data-tauri-drag-region className="h-7 flex-1" />
       <button type="button" onClick={minimize} aria-label="최소화" className={BUTTON}>
         <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 5h10" stroke="currentColor" /></svg>
       </button>

@@ -46,3 +46,46 @@ html[data-platform='desktop'] .widget-frame {
   max-height: none;
   box-shadow: none;
 }
+
+html[data-platform='desktop'] #root {
+  opacity: var(--window-opacity, 1);
+}
+
+/* 투명도 슬라이더: 테두리 없는 3px 막대와 8px 원. 잡는 영역은 16px로 둬요 */
+.opacity-slider {
+  appearance: none;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+.opacity-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+.opacity-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 8px;
+  height: 8px;
+  margin-top: -2.5px;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+/* 스크롤바: 얇고 흐리게, 위아래 화살표 버튼 없음 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--color-line);
+}
