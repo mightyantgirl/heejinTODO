@@ -4,7 +4,7 @@ import type { NewTask, Task, TaskPatch } from './types'
 import { TASKS_KEY } from './useTasks'
 
 // 낙관적 업데이트: 서버 응답을 기다리지 않고 화면부터 바꾸고, 실패하면 되돌려요.
-function useOptimistic<V>(apply: (tasks: Task[], vars: V) => Task[], request: (vars: V) => Promise<void>) {
+function useOptimistic<V>(apply: (tasks: Task[], vars: V) => Task[], request: (vars: V) => Promise<unknown>) {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: request,
@@ -21,9 +21,12 @@ function useOptimistic<V>(apply: (tasks: Task[], vars: V) => Task[], request: (v
   })
 }
 
+/** AI 결과를 고쳐서 등록한 경우에 같이 보내는 값 (ai_corrections에 저장) */
+export type AiCorrection = { ai_output: unknown; final_output: unknown }
+
 export function useCreateTask() {
-  return useOptimistic<NewTask>(
-    (tasks, input) => {
+  return useOptimistic<NewTask & { correction?: AiCorrection }>(
+    (tasks, { correction: _correction, ...input }) => {
       const now = new Date().toISOString()
       const temp: Task = {
         id: `temp-${crypto.randomUUID()}`,
@@ -44,10 +47,23 @@ export function useCreateTask() {
       } as Task
       return [...tasks, temp]
     },
-    async (input) => {
+    async ({ correction, ...input }) => {
       // 같은 상태 칸 맨 아래에 놓이도록 sort_order에 현재 시각을 써요.
-      const { error } = await supabase.from('tasks').insert({ ...input, sort_order: Date.now() })
+      const { data, error } = await supabase
+        .from('tasks')
+        .insert({ ...input, sort_order: Date.now() })
+        .select('id')
+        .single()
       if (error) throw error
+      if (correction && input.raw_input) {
+        // 수정 기록이 실패해도 업무 등록은 그대로 성공으로 둬요.
+        await supabase.from('ai_corrections').insert({
+          task_id: data.id,
+          raw_input: input.raw_input,
+          ai_output: correction.ai_output,
+          final_output: correction.final_output,
+        })
+      }
     },
   )
 }

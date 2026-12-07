@@ -33,7 +33,9 @@ export type Task = {
 
 /** 새 업무를 만들 때 보내는 값. 나머지는 DB 기본값이 채워요. */
 export type NewTask = Pick<Task, 'title'> &
-  Partial<Pick<Task, 'status' | 'priority' | 'type_id' | 'start_date' | 'due_date' | 'memo'>>
+  Partial<
+    Pick<Task, 'status' | 'priority' | 'type_id' | 'start_date' | 'due_date' | 'memo' | 'source' | 'raw_input'>
+  >
 
 /** 수정할 때 보내는 값 */
 export type TaskPatch = Partial<
