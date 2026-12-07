@@ -22,7 +22,7 @@ export function ChipGroup<T extends string | number>({ label, options, value, on
             onClick={() => onChange(o.value)}
             className={`h-8 rounded-full border px-3 text-[13px] transition-colors duration-[120ms] ${
               selected
-                ? 'border-accent bg-accent font-semibold text-white'
+                ? 'border-accent bg-accent font-semibold text-on-solid'
                 : 'border-line hover:bg-surface-sub'
             }`}
           >

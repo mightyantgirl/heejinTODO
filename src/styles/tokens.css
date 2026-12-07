@@ -1,7 +1,17 @@
 /* 디자인 토큰. 색은 이 파일의 CSS 변수만 써요. (docs/SPEC.md 8장) */
 :root {
   /* 강조 색: 설정에서 바꾸면 이 변수만 바뀌어요. 기본은 토스 블루 */
-  --color-accent: #3182f6;
+  --color-accent: var(--accent-blue);
+  --color-on-solid: #ffffff; /* 강조 색·빨강 등 채워진 색 위의 글자 */
+
+  /* 강조 색 선택지 7개 (docs/SPEC.md 8장). 설정에서 고르면 data-accent만 바뀌어요 */
+  --accent-blue: #3182f6;     --accent-blue-dark: #4593fc;
+  --accent-purple: #6236c9;   --accent-purple-dark: #a58bf0;
+  --accent-green: #0b7a45;    --accent-green-dark: #3dc17f;
+  --accent-teal: #0b6e6e;     --accent-teal-dark: #3cc2c2;
+  --accent-pink: #c2255c;     --accent-pink-dark: #f27aa3;
+  --accent-orange: #c25e00;   --accent-orange-dark: #f59a4a;
+  --accent-graphite: #333d4b; --accent-graphite-dark: #b0b8c1;
 
   /* 중립 색 */
   --color-text: #191f28;
@@ -40,3 +50,46 @@
   --motion-base: 200ms;
   --motion-slow: 320ms;
 }
+
+/* 강조 색 */
+[data-accent='purple'] { --color-accent: var(--accent-purple); }
+[data-accent='green'] { --color-accent: var(--accent-green); }
+[data-accent='teal'] { --color-accent: var(--accent-teal); }
+[data-accent='pink'] { --color-accent: var(--accent-pink); }
+[data-accent='orange'] { --color-accent: var(--accent-orange); }
+[data-accent='graphite'] { --color-accent: var(--accent-graphite); }
+
+/* 다크 테마: 순수 검정을 쓰지 않아요. 보조 글자는 배경 대비 4.5:1 이상 */
+[data-theme='dark'] {
+  color-scheme: dark; /* 날짜 입력, 드롭다운 같은 기본 부품도 어둡게 */
+  --color-text: #f2f4f6;
+  --color-text-sub: #a0a8b4;
+  --color-line: #2e3340;
+  --color-bg: #17171c;
+  --color-bg-sub: #21242c;
+  --color-on-solid: #17171c;
+
+  --color-p1: #ff8a8a;
+  --color-p1-bg: #3b2226;
+  --color-p2: #ffa66b;
+  --color-p2-bg: #3b2c1f;
+  --color-p3: #a0a8b4;
+  --color-p4: #a0a8b4;
+  --color-overdue: #ff8a8a;
+
+  --tag-yellow-bg: #3d3516;  --tag-yellow-fg: #f2d675;
+  --tag-purple-bg: #2f2850;  --tag-purple-fg: #b9a5f5;
+  --tag-green-bg:  #1b3a28;  --tag-green-fg:  #7fd9a1;
+  --tag-teal-bg:   #17393a;  --tag-teal-fg:   #70d8cc;
+  --tag-blue-bg:   #1c3350;  --tag-blue-fg:   #84baf5;
+  --tag-pink-bg:   #43243a;  --tag-pink-fg:   #f5a3c2;
+  --tag-orange-bg: #43301d;  --tag-orange-fg: #f5b27a;
+  --tag-grey-bg:   #2c3039;  --tag-grey-fg:   #b8c0cc;
+}
+[data-theme='dark'] { --color-accent: var(--accent-blue-dark); }
+[data-theme='dark'][data-accent='purple'] { --color-accent: var(--accent-purple-dark); }
+[data-theme='dark'][data-accent='green'] { --color-accent: var(--accent-green-dark); }
+[data-theme='dark'][data-accent='teal'] { --color-accent: var(--accent-teal-dark); }
+[data-theme='dark'][data-accent='pink'] { --color-accent: var(--accent-pink-dark); }
+[data-theme='dark'][data-accent='orange'] { --color-accent: var(--accent-orange-dark); }
+[data-theme='dark'][data-accent='graphite'] { --color-accent: var(--accent-graphite-dark); }

@@ -11,7 +11,6 @@ import {
 } from '@dnd-kit/core'
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { useMemo, useState } from 'react'
-import { useAuth } from '../../../app/auth-context'
 import { todayKst } from '../../../lib/date'
 import { useTaskTypes } from '../../settings/useTaskTypes'
 import { AddTaskInput } from '../../ai-input/AddTaskInput'
@@ -25,8 +24,9 @@ import { computeMove, type Columns } from './dragMove'
 import { BoardFilters } from './BoardFilters'
 import { EMPTY_FILTERS, type Filters } from './filters'
 
-export function BoardView({ onBack }: { onBack: () => void }) {
-  const { signOut } = useAuth()
+type Props = { onBack: () => void; onOpenSettings: () => void }
+
+export function BoardView({ onBack, onOpenSettings }: Props) {
   const tasksQuery = useTasks()
   const { data: types } = useTaskTypes()
   const update = useUpdateTask()
@@ -81,8 +81,8 @@ export function BoardView({ onBack }: { onBack: () => void }) {
             위젯으로 돌아가기
           </button>
         </div>
-        <button type="button" onClick={() => void signOut()} className="text-[13px] text-sub underline">
-          로그아웃하기
+        <button type="button" onClick={onOpenSettings} className="text-[13px] text-sub underline">
+          설정
         </button>
       </header>
 

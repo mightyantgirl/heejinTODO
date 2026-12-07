@@ -1,5 +1,6 @@
 import { Checkbox } from '../../components/Checkbox'
 import { PriorityBadge } from '../../components/PriorityBadge'
+import { TypeTag } from '../../components/TypeTag'
 import { formatDDay, isOverdue, waitingDays } from '../../lib/date'
 import type { TaskType } from '../settings/useTaskTypes'
 import type { Task } from './types'
@@ -43,14 +44,7 @@ export function TaskRow({ task, type, today, onComplete, onOpen }: Props) {
           {waiting}일째 대기
         </span>
       )}
-      {type && (
-        <span
-          className="shrink-0 rounded-full px-2 py-0.5 text-[12px] leading-none"
-          style={{ background: `var(--tag-${type.color}-bg)`, color: `var(--tag-${type.color}-fg)` }}
-        >
-          {type.name}
-        </span>
-      )}
+      {type && <TypeTag name={type.name} color={type.color} className="shrink-0" />}
       {task.due_date && (
         <span className={`shrink-0 text-[12px] font-medium ${overdue ? 'text-overdue' : 'text-sub'}`}>
           {formatDDay(task.due_date, today)}

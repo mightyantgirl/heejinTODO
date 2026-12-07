@@ -78,7 +78,7 @@ export function LoginPage() {
         <button
           type="submit"
           disabled={busy}
-          className="mt-1 h-11 rounded-input bg-accent font-semibold text-white disabled:opacity-60"
+          className="mt-1 h-11 rounded-input bg-accent font-semibold text-on-solid disabled:opacity-60"
         >
           {mode === 'login' ? '로그인하기' : '가입하기'}
         </button>

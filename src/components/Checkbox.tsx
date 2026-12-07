@@ -15,7 +15,7 @@ export function Checkbox({ checked, label, disabled, onChange }: Props) {
       disabled={disabled}
       onClick={onChange}
       className={`grid size-5 shrink-0 place-items-center rounded-full border transition-colors duration-[120ms] disabled:opacity-50 ${
-        checked ? 'border-accent bg-accent text-white' : 'border-sub text-transparent hover:border-accent'
+        checked ? 'border-accent bg-accent text-on-solid' : 'border-sub text-transparent hover:border-accent'
       }`}
     >
       <svg viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

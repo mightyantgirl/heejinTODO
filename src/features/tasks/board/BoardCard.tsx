@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode, Ref } from 'react'
 import { Checkbox } from '../../../components/Checkbox'
 import { PriorityBadge } from '../../../components/PriorityBadge'
+import { TypeTag } from '../../../components/TypeTag'
 import { formatDDay, isOverdue, waitingDays } from '../../../lib/date'
 import type { TaskType } from '../../settings/useTaskTypes'
 import type { Task } from '../types'
@@ -49,14 +50,7 @@ export function BoardCard({ task, type, today, onToggleDone, onOpen, rootRef, st
       </div>
       <div className="flex flex-wrap items-center gap-1.5 pl-[30px]">
         <PriorityBadge priority={task.priority} />
-        {type && (
-          <span
-            className="rounded-full px-2 py-0.5 text-[12px] leading-none"
-            style={{ background: `var(--tag-${type.color}-bg)`, color: `var(--tag-${type.color}-fg)` }}
-          >
-            {type.name}
-          </span>
-        )}
+        {type && <TypeTag name={type.name} color={type.color} />}
         {task.due_date && (
           <span className={`text-[12px] font-medium ${overdue ? 'text-overdue' : 'text-sub'}`}>
             {formatDDay(task.due_date, today)}

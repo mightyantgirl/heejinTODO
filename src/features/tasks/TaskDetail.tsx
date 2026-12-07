@@ -142,7 +142,7 @@ export function TaskDetail({ task, types, onBack }: Props) {
             <button
               type="button"
               onClick={() => { remove.mutate(task.id); onBack() }}
-              className="h-9 rounded-input bg-overdue px-3 text-[13px] font-semibold text-white"
+              className="h-9 rounded-input bg-overdue px-3 text-[13px] font-semibold text-on-solid"
             >
               삭제하기
             </button>

@@ -6,7 +6,7 @@ export function FilterChip({ label, active, onToggle }: { label: string; active:
       aria-pressed={active}
       onClick={onToggle}
       className={`h-8 rounded-full border px-3 text-[13px] transition-colors duration-[120ms] ${
-        active ? 'border-accent bg-accent font-semibold text-white' : 'border-line hover:bg-surface-sub'
+        active ? 'border-accent bg-accent font-semibold text-on-solid' : 'border-line hover:bg-surface-sub'
       }`}
     >
       {label}

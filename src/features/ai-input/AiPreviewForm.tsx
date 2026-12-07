@@ -124,7 +124,7 @@ export function AiPreviewForm({ raw, ai, types, notice, onCancel, onSubmit }: Pr
         <button type="button" onClick={onCancel} className="h-11 rounded-input border border-line px-4 text-[14px]">
           취소하기
         </button>
-        <button type="submit" className="h-11 rounded-input bg-accent px-5 text-[14px] font-semibold text-white">
+        <button type="submit" className="h-11 rounded-input bg-accent px-5 text-[14px] font-semibold text-on-solid">
           등록하기
         </button>
       </div>

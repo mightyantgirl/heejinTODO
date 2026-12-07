@@ -24,7 +24,7 @@ export function AddTaskInput({ className = 'border-t border-line p-3' }: { class
             aria-label="새 업무 한 줄 입력"
             className="h-11 min-w-0 flex-1 rounded-input border border-line bg-surface px-3 text-[14px] outline-none focus:border-accent"
           />
-          <button type="submit" className="h-11 shrink-0 rounded-input bg-accent px-4 text-[14px] font-semibold text-white">
+          <button type="submit" className="h-11 shrink-0 rounded-input bg-accent px-4 text-[14px] font-semibold text-on-solid">
             AI로 채우기
           </button>
         </div>

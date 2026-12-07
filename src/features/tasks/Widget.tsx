@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react'
-import { useAuth } from '../../app/auth-context'
 import { todayKst } from '../../lib/date'
 import { useTaskTypes } from '../settings/useTaskTypes'
-import { useSetViewMode, useUserSettings } from '../settings/useUserSettings'
+import { useUpdateSettings, useUserSettings } from '../settings/useUserSettings'
 import { AddTaskInput } from '../ai-input/AddTaskInput'
 import { ListView } from './ListView'
 import { SectionList } from './SectionList'
@@ -14,11 +13,12 @@ import { ViewToggle } from './ViewToggle'
 const FRAME =
   'mx-auto my-8 flex h-[640px] max-h-[calc(100vh-4rem)] w-[360px] flex-col overflow-hidden rounded-[20px] border border-line bg-surface shadow-[0_8px_32px_rgba(25,31,40,0.12)]'
 
-export function Widget({ onOpenBoard }: { onOpenBoard: () => void }) {
-  const { signOut } = useAuth()
+type Props = { onOpenBoard: () => void; onOpenSettings: () => void }
+
+export function Widget({ onOpenBoard, onOpenSettings }: Props) {
   const tasksQuery = useTasks()
   const settings = useUserSettings()
-  const setViewMode = useSetViewMode()
+  const updateSettings = useUpdateSettings()
   const { data: types } = useTaskTypes()
   const update = useUpdateTask()
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -48,12 +48,12 @@ export function Widget({ onOpenBoard }: { onOpenBoard: () => void }) {
     <main className={FRAME}>
       <header className="flex items-center justify-between gap-2 px-4 pb-3 pt-4">
         <h1 className="text-[17px] font-bold text-accent">내 업무</h1>
-        <ViewToggle value={viewMode} onChange={(v) => setViewMode.mutate(v)} />
+        <ViewToggle value={viewMode} onChange={(v) => updateSettings.mutate({ view_mode: v })} />
         <button type="button" onClick={onOpenBoard} className="text-[13px] font-medium text-accent">
           보드
         </button>
-        <button type="button" onClick={() => void signOut()} className="text-[13px] text-sub underline">
-          로그아웃하기
+        <button type="button" onClick={onOpenSettings} className="text-[13px] text-sub underline">
+          설정
         </button>
       </header>
 

@@ -38,7 +38,7 @@ export function ListView({ tasks, typeById, today, onComplete, onOpen }: ViewPro
               {t.label}
               <span
                 className={`min-w-5 rounded-full px-1.5 py-0.5 text-center text-[12px] leading-none ${
-                  t.key === 'confirmed' && count > 0 ? 'bg-accent text-white' : 'bg-surface-sub text-sub'
+                  t.key === 'confirmed' && count > 0 ? 'bg-accent text-on-solid' : 'bg-surface-sub text-sub'
                 }`}
               >
                 {count}

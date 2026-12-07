@@ -6,6 +6,7 @@
 @theme inline {
   --font-sans: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
   --color-accent: var(--color-accent);
+  --color-on-solid: var(--color-on-solid);
   --color-text: var(--color-text);
   --color-sub: var(--color-text-sub);
   --color-line: var(--color-line);
