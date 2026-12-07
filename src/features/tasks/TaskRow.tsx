@@ -1,0 +1,62 @@
+import { Checkbox } from '../../components/Checkbox'
+import { PriorityBadge } from '../../components/PriorityBadge'
+import { formatDDay, isOverdue, waitingDays } from '../../lib/date'
+import type { TaskType } from '../settings/useTaskTypes'
+import type { Task } from './types'
+
+type Props = {
+  task: Task
+  type?: TaskType
+  today: string
+  onComplete: (id: string) => void
+  onOpen: (id: string) => void
+}
+
+export function TaskRow({ task, type, today, onComplete, onOpen }: Props) {
+  const saving = task.id.startsWith('temp-') // 아직 서버에 저장 중
+  const overdue = task.due_date ? isOverdue(task.due_date, today) : false
+  const waiting = task.status === 'confirming' ? waitingDays(task.status_changed_at, today) : null
+
+  return (
+    <li className="flex min-h-10 items-center gap-2.5 px-4 py-1">
+      <Checkbox
+        checked={task.status === 'done'}
+        label={`${task.title} 완료하기`}
+        disabled={saving}
+        onChange={() => onComplete(task.id)}
+      />
+      <button
+        type="button"
+        disabled={saving}
+        onClick={() => onOpen(task.id)}
+        className="min-w-0 flex-1 truncate text-left text-[14px]"
+      >
+        {task.title}
+      </button>
+
+      {waiting !== null && waiting >= 1 && (
+        <span
+          className={`shrink-0 rounded-[6px] px-1.5 py-0.5 text-[12px] font-medium leading-none ${
+            waiting >= 3 ? 'bg-p2-bg text-p2' : 'bg-surface-sub text-sub'
+          }`}
+        >
+          {waiting}일째 대기
+        </span>
+      )}
+      {type && (
+        <span
+          className="shrink-0 rounded-full px-2 py-0.5 text-[12px] leading-none"
+          style={{ background: `var(--tag-${type.color}-bg)`, color: `var(--tag-${type.color}-fg)` }}
+        >
+          {type.name}
+        </span>
+      )}
+      {task.due_date && (
+        <span className={`shrink-0 text-[12px] font-medium ${overdue ? 'text-overdue' : 'text-sub'}`}>
+          {formatDDay(task.due_date, today)}
+        </span>
+      )}
+      <PriorityBadge priority={task.priority} />
+    </li>
+  )
+}

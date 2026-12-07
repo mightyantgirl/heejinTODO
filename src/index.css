@@ -13,6 +13,8 @@
   --color-surface-sub: var(--color-bg-sub);
   --color-p1: var(--color-p1);
   --color-p2: var(--color-p2);
+  --color-p1-bg: var(--color-p1-bg);
+  --color-p2-bg: var(--color-p2-bg);
   --color-overdue: var(--color-overdue);
   --radius-card: var(--radius-card);
   --radius-input: var(--radius-input);

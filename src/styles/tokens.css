@@ -11,11 +11,13 @@
   --color-bg-sub: #f2f4f6;
 
   /* 우선순위·지난 마감: 강조 색과 상관없이 고정 */
-  --color-p1: #e03131;
-  --color-p2: #d9480f;
+  --color-p1: #c92a2a;
+  --color-p1-bg: #ffe3e3;
+  --color-p2: #c2410c;
+  --color-p2-bg: #ffe8d6;
   --color-p3: #6b7684;
   --color-p4: #6b7684;
-  --color-overdue: #e03131;
+  --color-overdue: #c92a2a;
 
   /* 유형 태그 색 8개 (배경 / 글자) */
   --tag-yellow-bg: #fff3bf;  --tag-yellow-fg: #7a5a00;
