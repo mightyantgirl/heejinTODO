@@ -1,0 +1,40 @@
+/* 디자인 토큰. 색은 이 파일의 CSS 변수만 써요. (docs/SPEC.md 8장) */
+:root {
+  /* 강조 색: 설정에서 바꾸면 이 변수만 바뀌어요. 기본은 토스 블루 */
+  --color-accent: #3182f6;
+
+  /* 중립 색 */
+  --color-text: #191f28;
+  --color-text-sub: #6b7684; /* 이보다 연하게 쓰지 않아요 (대비 4.5:1) */
+  --color-line: #e5e8eb;
+  --color-bg: #ffffff;
+  --color-bg-sub: #f2f4f6;
+
+  /* 우선순위·지난 마감: 강조 색과 상관없이 고정 */
+  --color-p1: #e03131;
+  --color-p2: #d9480f;
+  --color-p3: #6b7684;
+  --color-p4: #6b7684;
+  --color-overdue: #e03131;
+
+  /* 유형 태그 색 8개 (배경 / 글자) */
+  --tag-yellow-bg: #fff3bf;  --tag-yellow-fg: #7a5a00;
+  --tag-purple-bg: #e5dbff;  --tag-purple-fg: #5f3dc4;
+  --tag-green-bg:  #d3f9d8;  --tag-green-fg:  #2b7a3d;
+  --tag-teal-bg:   #c3fae8;  --tag-teal-fg:   #0b6e5a;
+  --tag-blue-bg:   #d0ebff;  --tag-blue-fg:   #1864ab;
+  --tag-pink-bg:   #ffdeeb;  --tag-pink-fg:   #a61e4d;
+  --tag-orange-bg: #ffe8cc;  --tag-orange-fg: #a64b00;
+  --tag-grey-bg:   #e9ecef;  --tag-grey-fg:   #495057;
+
+  /* 라운드 */
+  --radius-window: 20px;
+  --radius-card: 12px;
+  --radius-input: 10px;
+  --radius-badge: 6px;
+
+  /* 모션: 320ms를 넘기지 않아요 */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+}

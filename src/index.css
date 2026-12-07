@@ -1,0 +1,29 @@
+@import 'pretendard/dist/web/variable/pretendardvariable.css';
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+/* Tailwind 클래스(bg-accent, text-sub …)가 토큰 변수를 가리키게 해요 */
+@theme inline {
+  --font-sans: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  --color-accent: var(--color-accent);
+  --color-text: var(--color-text);
+  --color-sub: var(--color-text-sub);
+  --color-line: var(--color-line);
+  --color-surface: var(--color-bg);
+  --color-surface-sub: var(--color-bg-sub);
+  --color-p1: var(--color-p1);
+  --color-p2: var(--color-p2);
+  --color-overdue: var(--color-overdue);
+  --radius-card: var(--radius-card);
+  --radius-input: var(--radius-input);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
