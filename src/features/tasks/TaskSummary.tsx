@@ -1,3 +1,4 @@
+import { LinkedText } from '../../components/LinkedText'
 import { Checkbox } from '../../components/Checkbox'
 import { PriorityBadge } from '../../components/PriorityBadge'
 import { TypeTag } from '../../components/TypeTag'
@@ -44,7 +45,7 @@ export function TaskSummary({ task, type, onToggleDone }: Props) {
         ))}
       </dl>
 
-      <p className={`whitespace-pre-wrap break-words ${task.memo ? '' : 'text-sub'}`}>{task.memo ?? '메모가 없어요'}</p>
+      <p className={`whitespace-pre-wrap break-words ${task.memo ? '' : 'text-sub'}`}>{task.memo ? <LinkedText text={task.memo} /> : '메모가 없어요'}</p>
     </>
   )
 }

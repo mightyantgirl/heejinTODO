@@ -1,3 +1,4 @@
+import { IconButton } from '../../components/IconButton'
 import { useState } from 'react'
 import { formatKstDateTime } from '../../lib/date'
 import type { TaskType } from '../settings/useTaskTypes'
@@ -17,16 +18,12 @@ export function TaskDetail({ task, types, onBack }: Props) {
   return (
     <>
       <header data-tauri-drag-region className="flex items-center justify-between px-4 pb-2 pt-4">
-        <button type="button" onClick={onBack} className="text-[13px] text-sub underline">
-          목록으로 돌아가기
-        </button>
-        <button
-          type="button"
+        <IconButton icon="back" label="목록으로 돌아가기" onClick={onBack} />
+        <IconButton
+          icon={editing ? 'check' : 'edit'}
+          label={editing ? '수정 끝내기' : '수정하기'}
           onClick={() => setEditing(!editing)}
-          className="h-8 rounded-input border border-line px-3 text-[13px] font-medium text-accent"
-        >
-          {editing ? '수정 끝내기' : '수정하기'}
-        </button>
+        />
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 pb-4 pt-2">

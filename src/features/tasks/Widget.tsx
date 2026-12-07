@@ -1,3 +1,4 @@
+import { IconButton } from '../../components/IconButton'
 import { useMemo, useState } from 'react'
 import { TitleBar } from '../../components/TitleBar'
 import { isDesktop } from '../../platform/window'
@@ -14,7 +15,7 @@ import { useTasks } from './useTasks'
 import { ViewToggle } from './ViewToggle'
 
 const FRAME =
-  'widget-frame mx-auto my-8 flex h-[640px] max-h-[calc(100vh-4rem)] w-[360px] flex-col overflow-hidden rounded-[20px] border border-line bg-surface shadow-[0_8px_32px_rgba(25,31,40,0.12)]'
+  'widget-frame mx-auto my-8 flex h-[640px] max-h-[calc(100vh-4rem)] w-[360px] flex-col overflow-hidden rounded-[10px] border border-line bg-surface shadow-[0_8px_32px_rgba(25,31,40,0.12)]'
 
 type Props = { onOpenBoard: () => void; onOpenSettings: () => void; onCollapse: () => void }
 
@@ -64,15 +65,14 @@ export function Widget({ onOpenBoard, onOpenSettings, onCollapse }: Props) {
   return (
     <main className={FRAME}>
       <TitleBar />
-      <header data-tauri-drag-region className="flex items-center justify-between gap-2 px-4 pb-3 pt-4">
+      <header data-tauri-drag-region className="flex items-center justify-between gap-2 pb-3 pl-4 pr-2 pt-2">
         <h1 data-tauri-drag-region className="whitespace-nowrap text-[17px] font-bold text-accent">Todo Widget</h1>
-        <ViewToggle value={viewMode} onChange={(v) => updateSettings.mutate({ view_mode: v })} />
-        <button type="button" onClick={onOpenBoard} className="text-[13px] font-medium text-accent">
-          보드
-        </button>
-        <button type="button" onClick={onOpenSettings} className="text-[13px] text-sub underline">
-          설정
-        </button>
+        <div className="flex items-center">
+          <ViewToggle value={viewMode} onChange={(v) => updateSettings.mutate({ view_mode: v })} />
+          <IconButton icon="calendar" label="캘린더" onClick={() => setCalendarOpen(true)} />
+        <IconButton icon="board" label="보드로 펼치기" onClick={onOpenBoard} />
+        <IconButton icon="more" label="설정" onClick={onOpenSettings} />
+        </div>
       </header>
 
       {(tasksQuery.isPending || settings.isPending) && <p className="p-4 text-sub">불러오는 중이에요</p>}
@@ -82,16 +82,11 @@ export function Widget({ onOpenBoard, onOpenSettings, onCollapse }: Props) {
       {tasksQuery.isSuccess && !settings.isPending && (viewMode === 'list' ? <ListView {...viewProps} /> : <SectionList {...viewProps} />)}
 
       <AddTaskInput />
-      <div className="flex justify-between px-4 pb-3">
-        <button type="button" onClick={() => setCalendarOpen(true)} className="text-[13px] font-medium text-accent">
-          캘린더
-        </button>
-        {!isDesktop() && (
-          <button type="button" onClick={onCollapse} className="text-[13px] text-sub underline">
-            알약으로 접기
-          </button>
-        )}
-      </div>
+      {!isDesktop() && (
+        <div className="flex justify-end px-3 pb-3">
+          <IconButton icon="collapse" label="알약으로 접기" onClick={onCollapse} />
+        </div>
+      )}
     </main>
   )
 }

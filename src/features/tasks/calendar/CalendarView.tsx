@@ -1,3 +1,4 @@
+import { IconButton } from '../../../components/IconButton'
 import { useState } from 'react'
 import { addMonths, formatKoreanDate, monthCells, todayKst } from '../../../lib/date'
 import { STATUS_LABEL, type Task } from '../types'
@@ -22,9 +23,7 @@ export function CalendarView({ tasks, onOpen, onBack }: Props) {
   return (
     <>
       <header data-tauri-drag-region className="flex items-center justify-between px-4 pb-2 pt-4">
-        <button type="button" onClick={onBack} className="text-[13px] text-sub underline">
-          목록으로 돌아가기
-        </button>
+        <IconButton icon="back" label="목록으로 돌아가기" onClick={onBack} />
         <div className="flex items-center gap-1">
           <button type="button" aria-label="이전 달" onClick={() => move(-1)} className="size-8 text-sub">‹</button>
           <h1 className="text-[14px] font-bold">{year}년 {monthNumber}월</h1>

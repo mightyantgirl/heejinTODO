@@ -30,7 +30,7 @@ export function AiPreview({ raw, onClose }: Props) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="ai-preview-title"
-        className="max-h-full w-[400px] max-w-full overflow-y-auto rounded-[20px] bg-surface p-5 shadow-[0_8px_32px_rgba(25,31,40,0.12)]"
+        className="max-h-full w-[400px] max-w-full overflow-y-auto rounded-[10px] bg-surface p-5 shadow-[0_8px_32px_rgba(25,31,40,0.12)]"
       >
         <h2 id="ai-preview-title" className="mb-4 text-[17px] font-bold">업무 미리보기</h2>
         {loading ? (
