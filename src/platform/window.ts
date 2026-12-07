@@ -12,7 +12,7 @@ const SIZES: Record<WindowMode, Size> = {
   board: { w: 1280, h: 860 },
 }
 const MIN_SIZES: Record<WindowMode, Size> = {
-  widget: { w: 320, h: 420 },
+  widget: { w: 340, h: 420 },
   pill: SIZES.pill,
   board: { w: 900, h: 560 },
 }

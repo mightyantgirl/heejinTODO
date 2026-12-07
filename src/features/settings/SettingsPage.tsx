@@ -4,6 +4,8 @@ import type { ReactNode } from 'react'
 import { useAuth } from '../../app/auth-context'
 import { ChipGroup } from '../../components/ChipGroup'
 import { THEMES } from '../../lib/appearance'
+import { isDesktop } from '../../platform/window'
+import { DesktopOptionsSection } from './DesktopOptionsSection'
 import { AccentPicker } from './AccentPicker'
 import { TaskTypeManager } from './TaskTypeManager'
 import { useUpdateSettings, useUserSettings } from './useUserSettings'
@@ -56,6 +58,8 @@ export function SettingsPage({ onBack }: { onBack: () => void }) {
         <Section title="업무 유형">
           <TaskTypeManager />
         </Section>
+
+        {isDesktop() && <DesktopOptionsSection />}
 
         <Section title="계정">
           <p className="text-[13px] text-sub">{session?.user.email}</p>

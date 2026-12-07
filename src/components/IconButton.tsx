@@ -1,5 +1,6 @@
 // 아이콘만 있는 버튼. label은 화면 낭독기와 마우스 툴팁에 쓰여요. 모양은 디자인 시안을 따라요.
 const PATHS = {
+  search: <><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4-4" /></>,
   back: <path d="M15 5l-7 7 7 7" />,
   calendar: <><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></>,
   board: <><rect x="3" y="4" width="5" height="16" rx="1.5" /><rect x="10" y="4" width="5" height="11" rx="1.5" /><rect x="17" y="4" width="4" height="7" rx="1.5" /></>,

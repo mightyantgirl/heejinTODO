@@ -5,6 +5,7 @@ import { AuthProvider } from './app/AuthProvider'
 import { useAuth } from './app/auth-context'
 import { LoginPage } from './features/auth/LoginPage'
 import { AppearanceSync } from './features/settings/AppearanceSync'
+import { startDesktopFeatures } from './platform/desktop'
 import { setWindowMode } from './platform/window'
 import { SettingsPage } from './features/settings/SettingsPage'
 import { BoardView } from './features/tasks/board/BoardView'
@@ -26,6 +27,18 @@ function Gate() {
     void setWindowMode(windowMode)
   }, [windowMode])
 
+  // 단축키를 누르면 위젯 첫 화면으로 돌아가서 입력창에 커서를 둬요
+  const [quickAdd, setQuickAdd] = useState(0)
+  useEffect(() => {
+    startDesktopFeatures(() => {
+      setScreen('widget')
+      setQuickAdd((n) => n + 1)
+    })
+  }, [])
+  useEffect(() => {
+    if (quickAdd) document.querySelector<HTMLInputElement>('[data-quick-input]')?.focus()
+  }, [quickAdd])
+
   if (loading) return <p className="mt-16 text-center text-sub">불러오는 중이에요</p>
   if (!session) return <LoginPage />
 
@@ -40,7 +53,7 @@ function Gate() {
       {screen === 'settings' && <SettingsPage onBack={() => setScreen(before)} />}
       {screen === 'board' && <BoardView onBack={() => setScreen('widget')} onOpenSettings={openSettings} />}
       {screen === 'widget' && (
-        <Widget onOpenBoard={() => setScreen('board')} onOpenSettings={openSettings} onCollapse={() => setScreen('pill')} />
+        <Widget key={quickAdd} onOpenBoard={() => setScreen('board')} onOpenSettings={openSettings} onCollapse={() => setScreen('pill')} />
       )}
       {screen === 'pill' && <Pill onExpand={() => setScreen('widget')} />}
     </MinimizeContext.Provider>

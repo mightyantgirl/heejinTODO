@@ -1,8 +1,12 @@
 import { useState, type FormEvent } from 'react'
+import { IconButton } from '../../components/IconButton'
+import { isDesktop } from '../../platform/window'
 import { AiPreview } from './AiPreview'
 
 // 한 줄 입력창. Enter를 누르면 AI 미리보기가 열려요.
-export function AddTaskInput({ className = 'border-t border-line p-3' }: { className?: string }) {
+type Props = { className?: string; onCollapse?: () => void }
+
+export function AddTaskInput({ className = 'border-t border-line p-3', onCollapse }: Props) {
   const [text, setText] = useState('')
   const [raw, setRaw] = useState<string | null>(null)
 
@@ -15,18 +19,23 @@ export function AddTaskInput({ className = 'border-t border-line p-3' }: { class
   return (
     <>
       <form onSubmit={onSubmit} className={className}>
-        <div className="flex gap-2">
-          <input
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            maxLength={300}
-            placeholder="할 일을 한 줄로 입력해 주세요"
-            aria-label="새 업무 한 줄 입력"
-            className="h-11 min-w-0 flex-1 rounded-input border border-line bg-surface px-3 text-[14px] outline-none focus:border-accent"
-          />
-          <button type="submit" className="h-11 shrink-0 rounded-input bg-accent px-4 text-[14px] font-semibold text-on-solid">
-            AI로 채우기
-          </button>
+        <div className="flex items-center gap-2">
+          <div className="flex h-[38px] min-w-0 flex-1 items-center gap-2 rounded-input border border-transparent bg-surface-sub pl-3 pr-2 focus-within:border-accent">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="shrink-0 text-sub" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <input
+              data-quick-input
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              maxLength={300}
+              placeholder="할 일 추가"
+              aria-label="새 업무 한 줄 입력. Enter를 누르면 AI가 채워요"
+              className="min-w-0 flex-1 bg-transparent text-[13px] outline-none"
+            />
+            {isDesktop() && <span className="shrink-0 text-[11px] font-medium text-sub">Ctrl ⇧ Space</span>}
+          </div>
+          {onCollapse && <IconButton icon="collapse" label="작게 접기" onClick={onCollapse} />}
         </div>
       </form>
       {raw && (

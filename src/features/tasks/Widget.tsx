@@ -1,13 +1,13 @@
 import { IconButton } from '../../components/IconButton'
 import { useMemo, useState } from 'react'
 import { TitleBar } from '../../components/TitleBar'
-import { isDesktop } from '../../platform/window'
 import { todayKst } from '../../lib/date'
 import { useTaskTypes } from '../settings/useTaskTypes'
 import { useUpdateSettings, useUserSettings } from '../settings/useUserSettings'
 import { AddTaskInput } from '../ai-input/AddTaskInput'
 import { CalendarView } from './calendar/CalendarView'
 import { ListView } from './ListView'
+import { SearchView } from './SearchView'
 import { SectionList } from './SectionList'
 import { TaskDetail } from './TaskDetail'
 import { useUpdateTask } from './useTaskMutations'
@@ -28,6 +28,7 @@ export function Widget({ onOpenBoard, onOpenSettings, onCollapse }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null)
 
   const [calendarOpen, setCalendarOpen] = useState(false)
+  const [query, setQuery] = useState<string | null>(null) // null이면 검색 화면이 닫힌 상태
 
   const tasks = useMemo(() => tasksQuery.data ?? [], [tasksQuery.data])
   const typeById = useMemo(() => new Map(types?.map((t) => [t.id, t])), [types])
@@ -62,6 +63,15 @@ export function Widget({ onOpenBoard, onOpenSettings, onCollapse }: Props) {
     onOpen: setSelectedId,
   }
 
+  if (query !== null) {
+    return (
+      <main className={FRAME}>
+        <TitleBar />
+        <SearchView {...viewProps} query={query} onQuery={setQuery} onBack={() => setQuery(null)} />
+      </main>
+    )
+  }
+
   return (
     <main className={FRAME}>
       <TitleBar />
@@ -69,6 +79,7 @@ export function Widget({ onOpenBoard, onOpenSettings, onCollapse }: Props) {
         <h1 data-tauri-drag-region className="whitespace-nowrap text-[17px] font-bold text-accent">Todo Widget</h1>
         <div className="flex items-center">
           <ViewToggle value={viewMode} onChange={(v) => updateSettings.mutate({ view_mode: v })} />
+          <IconButton icon="search" label="검색" onClick={() => setQuery('')} />
           <IconButton icon="calendar" label="캘린더" onClick={() => setCalendarOpen(true)} />
         <IconButton icon="board" label="보드로 펼치기" onClick={onOpenBoard} />
         <IconButton icon="more" label="설정" onClick={onOpenSettings} />
@@ -81,12 +92,7 @@ export function Widget({ onOpenBoard, onOpenSettings, onCollapse }: Props) {
       )}
       {tasksQuery.isSuccess && !settings.isPending && (viewMode === 'list' ? <ListView {...viewProps} /> : <SectionList {...viewProps} />)}
 
-      <AddTaskInput />
-      {!isDesktop() && (
-        <div className="flex justify-end px-3 pb-3">
-          <IconButton icon="collapse" label="알약으로 접기" onClick={onCollapse} />
-        </div>
-      )}
+      <AddTaskInput onCollapse={onCollapse} />
     </main>
   )
 }
