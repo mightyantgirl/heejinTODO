@@ -104,12 +104,12 @@ npm run tauri dev      # 7단계부터
 
 **7단계: Tauri 위젯** (`docs/SPEC.md` 10·11장)
 
-- [ ] 준비물(사용자가 설치): Rust(rustup), Visual Studio Build Tools의 "C++를 사용한 데스크톱 개발" — WebView2는 이미 있음
-- [ ] Tauri v2 추가(`src-tauri/`), 테두리 없는 창, 항상 위
-- [ ] 최소화 알약("남은 할 일 N개" + 지난 마감 뱃지), 누르면 위젯 펼침
-- [ ] 자동 실행(PC 켜면 위젯), 전역 단축키 `Ctrl + Shift + Space`(입력창 열기)
-- [ ] 자동 실행·항상 위·단축키는 PC별 설정이라 Tauri 로컬 저장소에 둠. 설정 화면에 옵션 추가
-- [ ] Tauri 코드는 `src/platform/` 안에서만, 웹에서도 에러 없이 동작
+- [x] 준비물(사용자가 설치): Rust(rustup), Visual Studio Build Tools의 "C++를 사용한 데스크톱 개발" — WebView2는 이미 있음
+- [x] Tauri v2 추가(`src-tauri/`), 테두리 없는 창, 항상 위
+- [x] 최소화 알약("남은 할 일 N개" + 지난 마감 뱃지), 누르면 위젯 펼침
+- [x] 자동 실행(PC 켜면 위젯), 전역 단축키 `Ctrl + Shift + Space`(입력창 열기)
+- [x] 자동 실행·항상 위·단축키는 PC별 설정이라 Tauri 로컬 저장소에 둠. 설정 화면에 옵션 추가
+- [x] Tauri 코드는 `src/platform/` 안에서만, 웹에서도 에러 없이 동작
 - [ ] 확인: 윈도우 재부팅 후 자동으로 뜸
 
 (1~6단계는 완료. 남은 일: 5단계 실제 업무 문장 10개 테스트와 Console 워크스페이스 월 한도 설정은 사용자가. 미룬 것: 참고 링크(`task_links`), 위젯 헤더의 검색 버튼, 보드의 [새 업무] 버튼, AI 미리보기의 참고 링크 칸)
