@@ -10,6 +10,7 @@ import { ListView } from './ListView'
 import { SearchView } from './SearchView'
 import { SectionList } from './SectionList'
 import { TaskDetail } from './TaskDetail'
+import type { TaskStatus } from './types'
 import { useUpdateTask } from './useTaskMutations'
 import { useTasks } from './useTasks'
 import { ViewToggle } from './ViewToggle'
@@ -60,6 +61,7 @@ export function Widget({ onOpenBoard, onOpenSettings, onCollapse }: Props) {
     // 체크하면 완료, 완료한 업무의 체크를 풀면 할 일로 돌아가요
     onComplete: (id: string) =>
       update.mutate({ id, patch: { status: tasks.find((t) => t.id === id)?.status === 'done' ? 'todo' : 'done' } }),
+    onStatusChange: (id: string, status: TaskStatus) => update.mutate({ id, patch: { status } }),
     onOpen: setSelectedId,
   }
 
@@ -75,14 +77,15 @@ export function Widget({ onOpenBoard, onOpenSettings, onCollapse }: Props) {
   return (
     <main className={FRAME}>
       <TitleBar />
-      <header data-tauri-drag-region className="flex items-center justify-between gap-2 pb-3 pl-4 pr-2 pt-2">
-        <h1 data-tauri-drag-region className="whitespace-nowrap text-[17px] font-bold text-accent">Todo Widget</h1>
+      <header data-tauri-drag-region className="flex items-center justify-between gap-2 pb-3 pl-2 pr-2 pt-2">
         <div className="flex items-center">
-          <ViewToggle value={viewMode} onChange={(v) => updateSettings.mutate({ view_mode: v })} />
-          <IconButton icon="search" label="검색" onClick={() => setQuery('')} />
           <IconButton icon="calendar" label="캘린더" onClick={() => setCalendarOpen(true)} />
-        <IconButton icon="board" label="보드로 펼치기" onClick={onOpenBoard} />
-        <IconButton icon="more" label="설정" onClick={onOpenSettings} />
+          <IconButton icon="board" label="보드로 펼치기" onClick={onOpenBoard} />
+          <IconButton icon="search" label="검색" onClick={() => setQuery('')} />
+        </div>
+        <div className="flex items-center gap-1">
+          <ViewToggle value={viewMode} onChange={(v) => updateSettings.mutate({ view_mode: v })} />
+          <IconButton icon="more" label="설정" onClick={onOpenSettings} />
         </div>
       </header>
 

@@ -3,17 +3,19 @@ import { PriorityBadge } from '../../components/PriorityBadge'
 import { TypeTag } from '../../components/TypeTag'
 import { formatDDay, isOverdue, waitingDays } from '../../lib/date'
 import type { TaskType } from '../settings/useTaskTypes'
-import type { Task } from './types'
+import { StatusSelect } from './StatusSelect'
+import type { Task, TaskStatus } from './types'
 
 type Props = {
   task: Task
   type?: TaskType
   today: string
   onComplete: (id: string) => void
+  onStatusChange: (id: string, status: TaskStatus) => void
   onOpen: (id: string) => void
 }
 
-export function TaskRow({ task, type, today, onComplete, onOpen }: Props) {
+export function TaskRow({ task, type, today, onComplete, onStatusChange, onOpen }: Props) {
   const saving = task.id.startsWith('temp-') // 아직 서버에 저장 중
   const done = task.status === 'done'
   const overdue = !done && task.due_date ? isOverdue(task.due_date, today) : false
@@ -28,6 +30,7 @@ export function TaskRow({ task, type, today, onComplete, onOpen }: Props) {
         onChange={() => onComplete(task.id)}
       />
       <PriorityBadge priority={task.priority} />
+      {type && <TypeTag name={type.name} color={type.color} className="shrink-0" />}
       <button
         type="button"
         disabled={saving}
@@ -51,7 +54,12 @@ export function TaskRow({ task, type, today, onComplete, onOpen }: Props) {
           {formatDDay(task.due_date, today)}
         </span>
       )}
-      {type && <TypeTag name={type.name} color={type.color} className="shrink-0" />}
+      <StatusSelect
+        value={task.status}
+        label={`${task.title} 단계 바꾸기`}
+        disabled={saving}
+        onChange={(status) => onStatusChange(task.id, status)}
+      />
     </li>
   )
 }

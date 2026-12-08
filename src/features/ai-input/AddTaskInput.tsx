@@ -20,7 +20,7 @@ export function AddTaskInput({ className = 'border-t border-line p-3', onCollaps
     <>
       <form onSubmit={onSubmit} className={className}>
         <div className="flex items-center gap-2">
-          <div className="flex h-[38px] min-w-0 flex-1 items-center gap-2 rounded-input border border-transparent bg-surface-sub pl-3 pr-2 focus-within:border-accent">
+          <div className="flex h-[38px] min-w-0 flex-1 items-center gap-2 rounded-input border border-transparent bg-surface-sub pl-3 pr-2 focus-within:shadow-[inset_0_0_0_100px_color-mix(in_srgb,var(--color-text)_8%,transparent)]">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="shrink-0 text-sub" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
             </svg>

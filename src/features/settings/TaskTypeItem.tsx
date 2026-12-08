@@ -68,7 +68,7 @@ export function TaskTypeItem({ type, isFirst, isLast, takenNames, onMove, onRena
               onBlur={saveName}
               onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
               maxLength={30}
-              className="h-10 rounded-input border border-line bg-surface px-3 text-[14px] font-normal text-text outline-none focus:border-accent"
+              className="h-10 rounded-input border border-line bg-surface px-3 text-[14px] font-normal text-text outline-none"
             />
           </label>
           {nameError && <p role="alert" className="-mt-1 text-[13px] text-overdue">{nameError}</p>}

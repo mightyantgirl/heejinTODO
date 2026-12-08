@@ -9,7 +9,7 @@ import { TypeSelect } from './TypeSelect'
 
 const PRIORITIES = ([1, 2, 3, 4] as Priority[]).map((p) => ({ value: p, label: `P${p}` }))
 const fieldClass =
-  'h-10 w-full rounded-input border border-line bg-surface px-3 text-[14px] outline-none focus:border-accent'
+  'h-10 w-full min-w-0 rounded-input border border-line bg-surface px-3 text-[14px] outline-none'
 
 export type PreviewValues = {
   title: string
@@ -98,7 +98,7 @@ export function AiPreviewForm({ raw, ai, types, notice, onCancel, onSubmit }: Pr
         <TypeSelect types={types} value={typeId} onChange={setTypeId} />
       </Label>
 
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
         <Label text="시작일" ai={!!ai?.start_date && startDate === ai.start_date}>
           <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} aria-label="시작일" className={fieldClass} />
         </Label>
@@ -116,11 +116,11 @@ export function AiPreviewForm({ raw, ai, types, notice, onCancel, onSubmit }: Pr
           onChange={(e) => setMemo(e.target.value)}
           rows={3}
           aria-label="메모"
-          className="w-full resize-none rounded-input border border-line bg-surface p-3 text-[14px] outline-none focus:border-accent"
+          className="w-full resize-none rounded-input border border-line bg-surface p-3 text-[14px] outline-none"
         />
       </Label>
 
-      <div className="flex justify-end gap-2">
+      <div className="sticky -bottom-4 -mx-4 -mb-4 flex justify-end gap-2 border-t border-line bg-surface px-4 py-3">
         <button type="button" onClick={onCancel} className="h-11 rounded-input border border-line px-4 text-[14px]">
           취소하기
         </button>

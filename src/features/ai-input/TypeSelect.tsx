@@ -4,7 +4,7 @@ import type { TaskType } from '../settings/useTaskTypes'
 
 const NEW = '__new__'
 const fieldClass =
-  'h-10 w-full rounded-input border border-line bg-surface px-3 text-[14px] outline-none focus:border-accent'
+  'h-10 w-full rounded-input border border-line bg-surface px-3 text-[14px] outline-none'
 
 type Props = { types: TaskType[]; value: string; onChange: (id: string) => void }
 

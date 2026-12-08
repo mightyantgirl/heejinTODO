@@ -6,7 +6,7 @@ import type { ViewProps } from './viewTypes'
 type Props = ViewProps & { query: string; onQuery: (q: string) => void; onBack: () => void }
 
 // 제목, 메모, 유형 이름에서 찾아요. 완료한 업무는 최근 7일 것만 들어 있어요.
-export function SearchView({ query, onQuery, onBack, tasks, typeById, today, onComplete, onOpen }: Props) {
+export function SearchView({ query, onQuery, onBack, tasks, typeById, today, onComplete, onStatusChange, onOpen }: Props) {
   const keyword = query.trim().toLowerCase()
   const results = keyword
     ? sortTasks(
@@ -28,7 +28,7 @@ export function SearchView({ query, onQuery, onBack, tasks, typeById, today, onC
           onKeyDown={(e) => e.key === 'Escape' && onBack()}
           placeholder="업무 검색"
           aria-label="업무 검색"
-          className="h-9 min-w-0 flex-1 rounded-input bg-surface-sub px-3 text-[13px] outline-none focus:ring-1 focus:ring-accent"
+          className="h-9 min-w-0 flex-1 rounded-input bg-surface-sub px-3 text-[13px] outline-none"
         />
       </header>
 
@@ -43,6 +43,7 @@ export function SearchView({ query, onQuery, onBack, tasks, typeById, today, onC
               type={task.type_id ? typeById.get(task.type_id) : undefined}
               today={today}
               onComplete={onComplete}
+              onStatusChange={onStatusChange}
               onOpen={onOpen}
             />
           ))}

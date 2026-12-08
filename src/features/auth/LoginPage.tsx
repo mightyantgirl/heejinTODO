@@ -38,7 +38,7 @@ export function LoginPage() {
   }
 
   const inputClass =
-    'h-11 w-full rounded-input border border-line bg-surface px-3 text-[14px] outline-none focus:border-accent'
+    'h-11 w-full rounded-input border border-line bg-surface px-3 text-[14px] outline-none'
 
   return (
     <main className="mx-auto mt-16 w-[360px] rounded-card border border-line bg-surface p-6">

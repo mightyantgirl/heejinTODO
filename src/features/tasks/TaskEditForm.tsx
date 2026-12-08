@@ -8,7 +8,7 @@ const PRIORITY_OPTIONS = ([1, 2, 3, 4] as Priority[]).map((p) => ({ value: p, la
 const STATUS_OPTIONS = TASK_STATUSES.map((s) => ({ value: s, label: STATUS_LABEL[s] }))
 
 const fieldClass =
-  'h-10 w-full rounded-input border border-line bg-surface px-3 text-[14px] outline-none focus:border-accent'
+  'h-10 w-full rounded-input border border-line bg-surface px-3 text-[14px] outline-none'
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -50,7 +50,7 @@ export function TaskEditForm({ task, types }: Props) {
             onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
             maxLength={200}
             aria-label="업무 제목"
-            className="min-w-0 flex-1 rounded-input border border-transparent px-1 py-1 text-[18px] font-bold outline-none focus:border-accent"
+            className="min-w-0 flex-1 rounded-input border border-transparent px-1 py-1 text-[18px] font-bold outline-none"
           />
         </div>
 
@@ -107,7 +107,7 @@ export function TaskEditForm({ task, types }: Props) {
             onBlur={saveMemo}
             rows={4}
             aria-label="메모"
-            className="w-full resize-none rounded-input border border-line bg-surface p-3 text-[14px] outline-none focus:border-accent"
+            className="w-full resize-none rounded-input border border-line bg-surface p-3 text-[14px] outline-none"
           />
         </Field>
     </>

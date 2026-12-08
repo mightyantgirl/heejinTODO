@@ -1,17 +1,20 @@
 import { TaskRow } from './TaskRow'
-import type { Task } from './types'
+import { STATUS_LABEL, TASK_STATUSES, type Task } from './types'
 import { sortTasks } from './useTasks'
 import type { ViewProps } from './viewTypes'
 
 const SECTIONS: { key: string; title: string; match: (t: Task, today: string) => boolean }[] = [
   { key: 'due', title: '마감 지남·오늘', match: (t, today) => !!t.due_date && t.due_date <= today },
-  { key: 'confirmed', title: '반영할 것', match: (t) => t.status === 'confirmed' },
-  { key: 'confirming', title: '컨펌중', match: (t) => t.status === 'confirming' },
-  { key: 'doing', title: '진행중·할 일', match: (t) => t.status === 'doing' || t.status === 'todo' },
+  // 마감 묶음 아래는 보드의 열과 같은 순서예요. 완료는 목록형의 완료 탭에서 봐요.
+  ...TASK_STATUSES.filter((s) => s !== 'done').map((s) => ({
+    key: s,
+    title: STATUS_LABEL[s],
+    match: (t: Task) => t.status === s,
+  })),
 ]
 
 // 한 업무는 위에서부터 처음 맞는 섹션에만 나와요. (같은 업무가 두 번 보이지 않게)
-export function SectionList({ tasks, typeById, today, onComplete, onOpen }: ViewProps) {
+export function SectionList({ tasks, typeById, today, onComplete, onStatusChange, onOpen }: ViewProps) {
   const groups = new Map<string, Task[]>(SECTIONS.map((s) => [s.key, []]))
   for (const t of tasks) {
     if (t.status === 'done') continue
@@ -40,6 +43,7 @@ export function SectionList({ tasks, typeById, today, onComplete, onOpen }: View
                   type={task.type_id ? typeById.get(task.type_id) : undefined}
                   today={today}
                   onComplete={onComplete}
+                  onStatusChange={onStatusChange}
                   onOpen={onOpen}
                 />
               ))}

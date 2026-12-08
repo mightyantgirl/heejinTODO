@@ -67,7 +67,7 @@ export function TaskTypeManager() {
           maxLength={30}
           placeholder="새 유형 이름"
           aria-label="새 유형 이름"
-          className="h-10 min-w-0 flex-1 rounded-input border border-line bg-surface px-3 text-[14px] outline-none focus:border-accent"
+          className="h-10 min-w-0 flex-1 rounded-input border border-line bg-surface px-3 text-[14px] outline-none"
         />
         <button type="submit" disabled={create.isPending} className="h-10 shrink-0 rounded-input bg-accent px-4 text-[13px] font-semibold text-on-solid disabled:opacity-60">
           추가하기
