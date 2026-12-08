@@ -11,6 +11,7 @@ import { SearchView } from './SearchView'
 import { SectionList } from './SectionList'
 import { TaskDetail } from './TaskDetail'
 import type { TaskStatus } from './types'
+import { TodayPanel } from './TodayPanel'
 import { useUpdateTask } from './useTaskMutations'
 import { useTasks } from './useTasks'
 import { ViewToggle } from './ViewToggle'
@@ -88,6 +89,8 @@ export function Widget({ onOpenBoard, onOpenSettings, onCollapse }: Props) {
           <IconButton icon="more" label="설정" onClick={onOpenSettings} />
         </div>
       </header>
+
+      <TodayPanel />
 
       {(tasksQuery.isPending || settings.isPending) && <p className="p-4 text-sub">불러오는 중이에요</p>}
       {tasksQuery.isError && (

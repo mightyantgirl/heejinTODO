@@ -93,3 +93,9 @@ export function monthCells(month: string): (DateKey | null)[] {
 export function kstStartIso(key: DateKey): string {
   return new Date(`${key}T00:00:00+09:00`).toISOString()
 }
+
+/** 서울 기준 오늘 HH:MM까지 남은 분. 지났으면 0 이하 */
+export function minutesUntilKst(time: string, now: Date = new Date()): number {
+  const target = new Date(`${todayKst(now)}T${time}:00+09:00`)
+  return Math.ceil((target.getTime() - now.getTime()) / 60_000)
+}
